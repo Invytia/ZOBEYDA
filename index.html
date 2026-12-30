@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zobeyda · 50 años · 6 de febrero 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--blue:#BBD7EA;--navy:#4a3a2a;--pink:#EFC3CC;--rose:#B5637A;--gold:#B8933F;--gl:#EBD79A;--paper:#FFF9EC;--t:'Great Vibes',cursive;--b:'Dancing Script',cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#dfeaf2;color:var(--navy);font:500 1.25rem/1.5 var(--b);text-align:center;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+body.lock{overflow:hidden;height:100vh}
+.full{position:fixed;inset:0;max-width:480px;margin:auto}
+#bg{z-index:-1;background:url(assets/flores.jpg) center/cover,url(assets/fondo.jpg) center/cover}
+main{max-width:480px;margin:auto;overflow:hidden}
+#intro{z-index:30;background:#fff;overflow:hidden;transition:opacity 1s}
+#intro img{width:100%;height:100%;object-fit:cover}
+#intro.go img{animation:zoom 4s ease-in forwards}
+@keyframes zoom{to{transform:scale(1.6)}}
+#sobre{z-index:20;background:url(assets/flores.jpg) center/cover,url(assets/fondo.jpg) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1s .9s}
+.env{position:relative;width:84%;aspect-ratio:3/2;background:#f6d5dc;border:2px solid var(--gold);box-shadow:0 20px 40px #44607f55;cursor:pointer;perspective:800px;animation:float 4s ease-in-out infinite}
+.env i{position:absolute;inset:0;background:var(--pink);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.flap{position:absolute;inset:0 0 40%;background:linear-gradient(#f9dfe4,#e9b3bf);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s;z-index:2}
+.seal{position:absolute;left:50%;top:58%;translate:-50% -50%;width:84px;height:84px;border-radius:50%;border:4px double var(--gl);background:radial-gradient(circle at 35% 30%,#e2c46f,#8d6b22);color:#fff;font:2.6rem/76px var(--t);z-index:3;animation:glow 2s infinite}
+.open .flap{transform:rotateX(180deg)}.open .seal{opacity:0;scale:2;transition:.6s}
+#sobre.gone,#intro.gone{opacity:0;pointer-events:none}
+.tit{font-family:var(--t)}
+.card{background:#f3eedaee;border:4px double #c9bf8e;border-radius:28px;padding:6px 18px;margin:14px}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes glow{50%{box-shadow:0 0 28px 8px #ebd79a}}
+#hero{position:relative;height:100svh;min-height:600px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 16px 34px;background:var(--blue)}
+#hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#fff9ecd9 68%,var(--paper) 90%)}
+#hero>div{position:relative;z-index:1}
+.name{font-family:var(--t);font-weight:400;background:linear-gradient(100deg,#8d6b22 20%,#e9cf7e 50%,#8d6b22 80%);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 5s linear infinite}
+@keyframes sh{to{background-position:-200%}}
+.perg{position:relative;margin:52px 14px}
+.sheet{border:40px solid transparent;border-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><path d='M30 4H90C90 18 102 30 116 30V90C102 90 90 102 90 116H30C30 102 18 90 4 90V30C18 30 30 18 30 4Z' fill='%23f3eeda' stroke='%23c9bf8e' stroke-width='5'/><path d='M35 12H85C88 24 96 32 108 35V85C96 88 88 96 85 108H35C32 96 24 88 12 85V35C24 32 32 24 35 12Z' fill='none' stroke='%23b8a96f' stroke-width='2' stroke-linecap='round' stroke-dasharray='0 5'/></svg>") 40 fill/40px round;padding:0 2px;clip-path:inset(50% 0);transition:clip-path 1.6s cubic-bezier(.6,0,.2,1)}
+.rod{position:absolute;left:12px;right:12px;height:12px;border-radius:8px;background:linear-gradient(#fbecb8,#b8933f 60%,#7d5e1c);top:50%;translate:0 -50%;transition:top 1.6s cubic-bezier(.6,0,.2,1);z-index:2}
+.rod::before,.rod::after{content:"";position:absolute;left:-9px;top:-4px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbecb8,#8d6b22)}
+.rod::after{left:auto;right:-9px}
+.perg.v .sheet{clip-path:inset(0)}.perg.v .rod{top:4px}.perg.v .rod+.rod{top:calc(100% - 4px)}
+/* apariciones */
+.a{opacity:0;transform:translateY(36px) scale(.94);filter:blur(6px);transition:opacity 1.2s,transform 1.2s,filter 1.2s}
+.a.v{opacity:1;transform:none;filter:none}
+.tit.a.v{animation:write 2.2s both}
+.name.a.v{animation:write 2.4s both,sh 5s linear infinite}
+@keyframes write{from{clip-path:inset(-50% 100% -50% -30%)}to{clip-path:inset(-50% -30% -50% -30%)}}
+.photo.a{transform:scale(.8)}.photo.a.v{transform:none}
+.cameo{width:88px;display:block;margin:8px auto}.flo{width:80%;display:block;margin:0 auto 10px}
+.tit,.name{line-height:1.45;padding:.1em .3em;overflow-wrap:normal}
+.tit{font-size:clamp(2.2rem,10vw,2.9rem);color:#4a3418}
+.name{font-size:clamp(3.6rem,19vw,5.4rem)}
+#lang{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:25;display:flex;background:#f3eeda;border:1px solid var(--gold);border-radius:30px;padding:3px}
+#lang button{border:0;background:none;padding:2px 14px;border-radius:20px;cursor:pointer}
+#lang button.sel{background:var(--rose);color:#fff}
+.spark{position:fixed;z-index:15;pointer-events:none;color:#d9b456;text-shadow:0 0 10px #fff;animation:tw 3.5s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;scale:.3}50%{opacity:1;scale:1}}
+.btn{display:inline-block;margin:10px 4px;padding:10px 24px;border:2px solid var(--gl);border-radius:40px;background:linear-gradient(135deg,#5d7da0,var(--navy));color:#fff;text-decoration:none;cursor:pointer;animation:glow 3s infinite}
+.pk{background:linear-gradient(135deg,#cf8397,var(--rose))}
+.ic{font-size:2rem;display:block;animation:float 3s ease-in-out infinite}
+.photo{display:block;width:calc(100% - 44px);height:auto;margin:40px auto;border:8px solid #fff;outline:3px solid var(--gold);outline-offset:5px;box-shadow:0 18px 34px #44607f66}
+iframe{width:100%;border:0;border-radius:14px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.on{background:var(--rose);color:#fff;border-radius:50%;animation:glow 2s infinite}
+#count{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px 0 6px;font-size:.9rem}
+#count div{border:2px solid var(--gold);border-radius:50% 50% 14px 14px;background:#dcebf6;padding:8px 0}
+#count b{display:block;font-size:1.7rem}
+select,input,textarea{width:100%;padding:10px;margin:6px 0;border:1px solid var(--gold);border-radius:12px;background:#fff}
+#music{position:fixed;right:14px;bottom:14px;width:48px;height:48px;border-radius:50%;z-index:16;display:none;margin:0;padding:0}
+</style></head>
+<body class="lock">
+<div id="bg" class="full"></div>
+<div id="lang"><button data-l="es">ES</button><button data-l="en">EN</button></div>
+<div id="intro" class="full"><img src="assets/entrada.jpg" alt="Mansión con jardines"></div>
+<div id="sobre" class="full">
+ <div class="card"><svg class="cameo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff9ec" stroke="#b8933f" stroke-width="2"/><circle cx="50" cy="50" r="43" fill="none" stroke="#b8933f" stroke-dasharray="1 4"/><path fill="#2e2117" d="M40 24c10-9 27-4 27 11 0 5 2 8 5 11l-5 2 1 5-3 2c1 7-3 9-10 8l1 9c4 5 14 6 18 16-13 9-36 9-48 0 3-8 10-11 16-15l-1-11c-5-4-8-9-8-15-9 1-13-6-9-12 3-5 9-4 11-1 0-4 2-8 5-10z"/></svg><p class="tit" data-en="Dearest Gentle Reader">Queridísimo lector</p><p data-en="A letter from high society awaits you">Una carta de la más alta sociedad te espera</p></div>
+ <div class="env" id="env" role="button" tabindex="0" aria-label="Abrir sobre"><i></i><div class="flap"></div><div class="seal">Z</div></div>
+ <p class="card" data-en="Tap the seal to open">Toca el sello para abrir</p>
+</div>
+<audio id="song" src="assets/song.mp3" loop></audio>
+<button id="music" class="btn" aria-label="Música"><i class="fa-solid fa-music"></i></button>
+
+<main id="main">
+<header id="hero"><img src="assets/1.jpg" alt="Zobeyda" onerror="this.remove()"><div>
+ <svg class="cameo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff9ec" stroke="#b8933f" stroke-width="2"/><circle cx="50" cy="50" r="43" fill="none" stroke="#b8933f" stroke-dasharray="1 4"/><path fill="#2e2117" d="M40 24c10-9 27-4 27 11 0 5 2 8 5 11l-5 2 1 5-3 2c1 7-3 9-10 8l1 9c4 5 14 6 18 16-13 9-36 9-48 0 3-8 10-11 16-15l-1-11c-5-4-8-9-8-15-9 1-13-6-9-12 3-5 9-4 11-1 0-4 2-8 5-10z"/></svg><p data-en="Society has the honour to announce">La sociedad tiene el honor de anunciar</p>
+ <h1 class="name">Zobeyda</h1>
+ <p class="tit">Romero Carbonell</p>
+ <p data-en="My 50th birthday<br>Saturday, 6 February 2027">Mis 50 años<br>Sábado 6 de febrero de 2027</p>
+</div></header>
+
+<section class="perg"><i class="rod"></i><i class="rod"></i><div class="sheet">
+ <h2 class="tit" data-en="Society Papers">Crónica de sociedad</h2><svg class="flo" viewBox="0 0 200 24" aria-hidden="true"><path fill="none" stroke="#b8933f" d="M100 12C80-4 62 24 40 12S14 6 8 14c6 6 14-4 6-6M100 12c20-16 38 12 60 0s26-6 32 2c-6 6-14-4-6-6"/></svg>
+ <p data-en="Dear readers, the season has a new occasion. Half a century of grace, stories and joy deserves a ball worthy of the court, and your presence is most eagerly awaited.">Queridos lectores: la temporada tiene un nuevo acontecimiento. Medio siglo de gracia, historias y alegría merece un baile digno de la corte, y tu presencia es el más esperado de los rumores.</p>
+</div></section>
+
+<img class="photo" src="assets/2.jpg" alt="Zobeyda" onerror="this.remove()">
+
+<section class="perg"><i class="rod"></i><i class="rod"></i><div class="sheet">
+ <h2 class="tit" data-en="Order of the Ball">El programa del baile</h2><svg class="flo" viewBox="0 0 200 24" aria-hidden="true"><path fill="none" stroke="#b8933f" d="M100 12C80-4 62 24 40 12S14 6 8 14c6 6 14-4 6-6M100 12c20-16 38 12 60 0s26-6 32 2c-6 6-14-4-6-6"/></svg>
+ <div><span class="ic"><i class="fa-solid fa-champagne-glasses"></i></span><p data-en="9:00 p.m.<br>Reception">9:00 p. m.<br>Recepción</p><span class="ic"><i class="fa-solid fa-utensils"></i></span><p data-en="9:30 p.m.<br>Dinner">9:30 p. m.<br>Cena</p><span class="ic"><i class="fa-solid fa-music"></i></span><p data-en="10:30 p.m.<br>Dancing">10:30 p. m.<br>Baile</p></div>
+</div></section>
+
+<section class="perg"><i class="rod"></i><i class="rod"></i><div class="sheet">
+ <h2 class="tit" data-en="Save the Date">Reserva la fecha</h2><svg class="flo" viewBox="0 0 200 24" aria-hidden="true"><path fill="none" stroke="#b8933f" d="M100 12C80-4 62 24 40 12S14 6 8 14c6 6 14-4 6-6M100 12c20-16 38 12 60 0s26-6 32 2c-6 6-14-4-6-6"/></svg>
+ <p data-en="February 2027">Febrero 2027</p><div class="grid" id="cal"></div>
+ <div id="count"></div>
+ <button class="btn" id="ics" data-en="Add to calendar">Agregar al calendario</button>
+</div></section>
+
+<section class="perg"><i class="rod"></i><i class="rod"></i><div class="sheet">
+ <h2 class="tit" data-en="The Ballroom">El salón de baile</h2><svg class="flo" viewBox="0 0 200 24" aria-hidden="true"><path fill="none" stroke="#b8933f" d="M100 12C80-4 62 24 40 12S14 6 8 14c6 6 14-4 6-6M100 12c20-16 38 12 60 0s26-6 32 2c-6 6-14-4-6-6"/></svg>
+ <p>Casa de Mami Myriam<br>Cra. 21A #79-64, Los Robles 2.ª etapa<br>Soledad, Atlántico</p>
+ <iframe height="260" loading="lazy" title="Mapa" src="https://www.google.com/maps?q=Cra.+21A+%2379-64,+Los+Robles,+Soledad,+Atlantico,+Colombia&output=embed"></iframe>
+ <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Cra.+21A+%2379-64%2C+Los+Robles%2C+Soledad%2C+Atlantico%2C+Colombia" data-en="Open in Google Maps">Abrir en Google Maps</a>
+</div></section>
+
+<section class="perg"><i class="rod"></i><i class="rod"></i><div class="sheet">
+ <h2 class="tit" data-en="Court Etiquette">Etiqueta de la corte</h2><svg class="flo" viewBox="0 0 200 24" aria-hidden="true"><path fill="none" stroke="#b8933f" d="M100 12C80-4 62 24 40 12S14 6 8 14c6 6 14-4 6-6M100 12c20-16 38 12 60 0s26-6 32 2c-6 6-14-4-6-6"/></svg>
+ <div><span class="ic"><i class="fa-solid fa-person-dress"></i> <i class="fa-solid fa-user-tie"></i></span><p data-en="Formal, Bridgerton theme">Formal, temática Bridgerton</p></div>
+ <h2 class="tit" data-en="Envelope Shower">Lluvia de sobres</h2><svg class="flo" viewBox="0 0 200 24" aria-hidden="true"><path fill="none" stroke="#b8933f" d="M100 12C80-4 62 24 40 12S14 6 8 14c6 6 14-4 6-6M100 12c20-16 38 12 60 0s26-6 32 2c-6 6-14-4-6-6"/></svg>
+ <div><span class="ic"><i class="fa-solid fa-envelope-open-text"></i></span><p data-en="Should you wish to give me a gift, there will be an envelope shower.">Si deseas obsequiarme algo, habrá lluvia de sobres.</p></div>
+</div></section>
+
+<img class="photo" src="assets/3.jpg" alt="Zobeyda" onerror="this.remove()">
+
+
+
+<section class="perg"><i class="rod"></i><i class="rod"></i><div class="sheet">
+ <h2 class="tit" data-en="Live Gallery">Galería en vivo</h2><svg class="flo" viewBox="0 0 200 24" aria-hidden="true"><path fill="none" stroke="#b8933f" d="M100 12C80-4 62 24 40 12S14 6 8 14c6 6 14-4 6-6M100 12c20-16 38 12 60 0s26-6 32 2c-6 6-14-4-6-6"/></svg>
+ <p data-en="Share the portraits of the evening">Comparte los retratos de la velada</p>
+ <a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1fDdhcbkXQpSOEOXcTC78LwkInSM0Mdro?usp=sharing" data-en="Upload and view photos">Subir y ver fotos</a>
+ <h2 class="tit" data-en="The Royal Orchestra">La orquesta real</h2><svg class="flo" viewBox="0 0 200 24" aria-hidden="true"><path fill="none" stroke="#b8933f" d="M100 12C80-4 62 24 40 12S14 6 8 14c6 6 14-4 6-6M100 12c20-16 38 12 60 0s26-6 32 2c-6 6-14-4-6-6"/></svg>
+ <p data-en="Add the songs you wish to dance to">Añade las canciones que quieres bailar</p>
+ <iframe id="spot" height="352" loading="lazy" title="Playlist" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/playlist/3ivBN6UI48gFRk1xTMqGbw?utm_source=generator&si=d31003b26e434e66"></iframe>
+ <a class="btn pk" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/3ivBN6UI48gFRk1xTMqGbw?si=4c16eb869d464039&pt=a61789324042ac01dc6d326b77a4710b" data-en="Add songs">Subir canciones</a>
+</div></section>
+
+<section class="perg"><i class="rod"></i><i class="rod"></i><div class="sheet">
+ <h2 class="tit" data-en="Your Ball Invitation">Tu pase al baile</h2><svg class="flo" viewBox="0 0 200 24" aria-hidden="true"><path fill="none" stroke="#b8933f" d="M100 12C80-4 62 24 40 12S14 6 8 14c6 6 14-4 6-6M100 12c20-16 38 12 60 0s26-6 32 2c-6 6-14-4-6-6"/></svg>
+ <p id="inv"></p><p><span data-en="Reserved seats:">Lugares reservados:</span> <b id="n">1</b></p>
+ <input id="nom" data-en="Your full name" placeholder="Tu nombre y apellido" aria-label="Nombre">
+ <select id="asi" aria-label="Asistencia"></select>
+ <button class="btn pk" id="rsvp" data-en="Confirm on WhatsApp">Confirmar por WhatsApp</button>
+</div></section>
+
+<section class="perg"><i class="rod"></i><i class="rod"></i><div class="sheet">
+ <h2 class="tit" data-en="Guest Book">Libro de firmas</h2><svg class="flo" viewBox="0 0 200 24" aria-hidden="true"><path fill="none" stroke="#b8933f" d="M100 12C80-4 62 24 40 12S14 6 8 14c6 6 14-4 6-6M100 12c20-16 38 12 60 0s26-6 32 2c-6 6-14-4-6-6"/></svg>
+ <textarea id="msg" data-en="Write a few words for Zobeyda" rows="3" placeholder="Escríbele unas palabras a Zobeyda" aria-label="Mensaje"></textarea>
+ <button class="btn" id="wish" data-en="Send message">Enviar mensaje</button>
+</div></section>
+
+<section class="perg"><i class="rod"></i><i class="rod"></i><div class="sheet">
+ <h2 class="name" data-en="Thank you!">¡Gracias!</h2>
+ <p data-en="Your company will make this night an unforgettable memory.">Tu compañía hará de esta noche un recuerdo inolvidable.</p>
+ <p class="tit">Zobeyda</p><p style="font-size:.9rem" data-en="Designed by INVYTIA · Concierge">Diseñado por INVYTIA · Concierge</p>
+</div></section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id),song=$('song'),WA='14079959039';
+// 1) entrada con zoom de 4 s
+let started=false;
+function intro(){if(started)return;started=true;$('intro').classList.add('go');setTimeout(()=>$('intro').classList.add('gone'),4000)}
+const im=$('intro').firstChild;im.complete?intro():(im.onload=im.onerror=intro);
+// 2) sobre
+let opened=false;
+function open_(){if(opened)return;opened=true;$('env').classList.add('open');
+ song.play().catch(()=>{});$('music').style.display='block';
+ setTimeout(()=>{$('sobre').classList.add('gone');document.body.classList.remove('lock');scrollTo(0,0);
+  let k=0,last=0;const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const now=Date.now();if(now-last>300)k=0;last=now;
+   e.target.style.transitionDelay=e.target.style.animationDelay=(.4+k++*.25)+'s';e.target.classList.add('v');io.unobserve(e.target)}),{threshold:.05});
+  document.querySelectorAll('.perg,.a').forEach(el=>io.observe(el))},900)}
+document.querySelectorAll('.sheet>*,#hero>div>*,.photo').forEach(e=>e.classList.add('a'));
+$('env').onclick=open_;$('env').onkeydown=e=>{if(e.key==='Enter')open_()};
+$('music').onclick=()=>song.paused?song.play():song.pause();
+// pausa la música si tocan el reproductor de Spotify
+addEventListener('blur',()=>{if(document.activeElement===$('spot'))song.pause()});
+// destellos dorados en los márgenes
+for(let i=0;i<10;i++){const s=document.createElement('i');s.className='spark fa-solid fa-star';s.style.cssText=`${i%2?'left':'right'}:${2+Math.random()*7}%;top:${8+Math.random()*84}%;font-size:${7+Math.random()*9}px;animation-delay:${Math.random()*3}s`;document.body.appendChild(s)}
+let L='es';const tx=(es,en)=>L==='en'?en:es;
+function cal(){$('cal').innerHTML=tx('DLMMJVS','SMTWTFS').split('').map(d=>`<b>${d}</b>`).join('')+'<i></i>'+Array.from({length:28},(_,i)=>`<span class="${i===5?'on':''}">${i+1}</span>`).join('')}
+// cuenta atrás (hora de Colombia)
+const target=new Date('2027-02-06T21:00:00-05:00');
+function tick(){const s=Math.floor((target-Date.now())/1000);
+ $('count').innerHTML=s<0?`<p style="grid-column:1/-1">${tx('¡Llegó la gran noche!','The great night is here!')}</p>`:[[s/86400,tx('días','days')],[s/3600%24,tx('horas','hours')],[s/60%60,'min'],[s%60,tx('seg','sec')]].map(([v,l])=>`<div><b>${Math.floor(v)}</b>${l}</div>`).join('')}
+tick();setInterval(tick,1000);
+$('ics').onclick=()=>{const c=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Invytia//ES','BEGIN:VEVENT','UID:zobeyda50@invytia','DTSTAMP:20261229T000000Z','DTSTART:20270207T020000Z','DTEND:20270207T070000Z','SUMMARY:50 años de Zobeyda','LOCATION:Casa de Mami Myriam\\, Cra. 21A #79-64\\, Soledad','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/calendar'}));a.download='50_Zobeyda.ics';a.click()};
+// pases: ?p=3  (opcional &invitado=Familia%20Pérez)
+const q=new URLSearchParams(location.search),p=Math.min(20,Math.max(1,parseInt(q.get('p'))||1)),inv=q.get('invitado');
+$('n').textContent=p;if(inv){$('inv').textContent=inv;$('nom').value=inv}
+function opts(){const v=$('asi').value;$('asi').innerHTML=`<option value="">${tx('¿Asistirás?','Will you attend?')}</option>`+Array.from({length:p},(_,i)=>`<option value="${p-i}">${p===1?tx('Sí, ahí estaré','Yes, I will be there'):tx('Sí, asistiremos: ','Yes, attending: ')+(p-i)}</option>`).join('')+`<option value="0">${tx('No podré asistir','I cannot attend')}</option>`;$('asi').value=v}
+function lang(l){L=l;document.documentElement.lang=l;
+ document.querySelectorAll('[data-en]').forEach(e=>{const k=e.matches('input,textarea')?'placeholder':'innerHTML';if(e.dataset.es===undefined)e.dataset.es=e[k];e[k]=l==='en'?e.dataset.en:e.dataset.es});
+ document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('sel',b.dataset.l===l));cal();opts();tick()}
+document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>lang(b.dataset.l));
+lang('es');
+const send=t=>window.open(`https://wa.me/${WA}?text=${encodeURIComponent(t)}`,'_blank');
+$('rsvp').onclick=()=>{const n=$('nom').value.trim(),a=$('asi').value;if(!n||a==='')return alert(tx('Escribe tu nombre y elige tu respuesta.','Enter your name and choose your answer.'));
+ if(L==='en')return send(`Hello Zobeyda, this is ${n}. ${a==='0'?'Sadly I cannot attend your 50th birthday.':`I confirm attendance to your 50th birthday: ${a} of ${p} seats.`}`);
+ send(`Hola Zobeyda, soy ${n}. ${a==='0'?'Lamentablemente no podré asistir a tu fiesta de 50 años.':`Confirmo asistencia a tu fiesta de 50 años: ${a} de ${p} pases.`}`)};
+$('wish').onclick=()=>{const m=$('msg').value.trim();if(!m)return alert(tx('Escribe tu mensaje primero.','Write your message first.'));send(`Libro de firmas para Zobeyda:\n"${m}"`)};
+</script>
+</body></html>
